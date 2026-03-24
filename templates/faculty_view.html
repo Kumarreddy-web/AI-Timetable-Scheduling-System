@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}My Schedule{% endblock %}
+{% block page_title %}<i class="fa-solid fa-calendar-week me-2"></i>My Teaching Schedule{% endblock %}
+{% block content %}
+<div class="mb-3">
+  <span class="badge px-3 py-2" style="background:#ede9fe;color:#6d28d9;font-size:.85rem">
+    <i class="fa-solid fa-user-tie me-1"></i>{{ faculty_name }}
+  </span>
+</div>
+<div class="form-card p-0 overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-bordered mb-0 tt-table">
+      <thead>
+        <tr>
+          <th style="width:90px">Period</th>
+          {% for day in days %}<th>{{ day }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for period in periods %}
+        <tr>
+          <td class="fw-600 text-center" style="font-size:.75rem;background:#f8fafc;color:#374151;white-space:nowrap">
+            {{ period }}
+          </td>
+          {% for day in days %}
+            {% set entry = grid[day][period] %}
+            <td>
+              {% if "Lunch" in period %}
+                <div class="lunch-cell"><i class="fa-solid fa-utensils me-1"></i>Lunch</div>
+              {% elif entry %}
+                <div class="tt-cell">
+                  <div class="subj">{{ entry.code }}</div>
+                  <div style="font-size:.72rem;color:#1e293b">{{ entry.name[:18] }}{% if entry.name|length>18%}…{% endif %}</div>
+                  <div class="room"><i class="fa-solid fa-door-open" style="font-size:.6rem"></i> {{ entry.room_no }}</div>
+                </div>
+              {% else %}
+                <span class="text-muted" style="font-size:.75rem">Free</span>
+              {% endif %}
+            </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

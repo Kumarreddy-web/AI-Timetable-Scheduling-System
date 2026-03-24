@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Rooms{% endblock %}
+{% block page_title %}<i class="fa-solid fa-door-open me-2"></i>Rooms{% endblock %}
+{% block content %}
+<div class="form-card p-0 overflow-hidden">
+  <div class="p-3 border-bottom" style="background:#f8fafc">
+    <span class="fw-bold" style="font-size:.9rem;color:#1e293b">Available Rooms</span>
+  </div>
+  <table class="table data-table mb-0">
+    <thead><tr><th>#</th><th>Room No</th><th>Capacity</th><th>Type</th></tr></thead>
+    <tbody>
+      {% for r in rooms %}
+      <tr>
+        <td class="text-muted">{{ loop.index }}</td>
+        <td class="fw-500"><i class="fa-solid fa-door-open me-2" style="color:#0891b2"></i>{{ r.room_no }}</td>
+        <td>{{ r.capacity }} students</td>
+        <td><span class="badge" style="background:#e0f2fe;color:#0369a1;font-size:.78rem">{{ r.room_type }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

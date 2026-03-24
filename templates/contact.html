@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block page_title %}<i class="fa-solid fa-envelope me-2"></i>Contact Us{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-7">
+    <div class="form-card">
+      <h5 class="fw-bold mb-4" style="color:#1e1b4b">Get In Touch</h5>
+      <form method="POST">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-control" placeholder="Enter your name" required/>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" placeholder="your@email.com" required/>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Phone Number</label>
+            <input type="text" class="form-control" placeholder="+91 XXXXX XXXXX"/>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" rows="5" placeholder="Write your message here..."></textarea>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary px-5 py-2 fw-bold">
+              <i class="fa-solid fa-paper-plane me-2"></i>Send Message
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <div class="form-card mb-4">
+      <h6 class="fw-bold mb-3" style="color:#1e1b4b">Contact Details</h6>
+      {% for icon, color, label, val in [
+        ("fa-phone",       "#4f46e5", "Phone",          "+91 9988776655 / +91 2233445566"),
+        ("fa-envelope",    "#0891b2", "Email",           "elearning@act.edu"),
+        ("fa-location-dot","#dc2626", "Office Address",  "Arjun College of Technology, Coimbatore – 642 120"),
+      ] %}
+      <div class="d-flex gap-3 mb-3">
+        <div style="width:36px;height:36px;background:{{ color }}20;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <i class="fa-solid {{ icon }}" style="color:{{ color }};font-size:.85rem"></i>
+        </div>
+        <div>
+          <div style="font-size:.75rem;color:#94a3b8;font-weight:600">{{ label }}</div>
+          <div style="font-size:.85rem;color:#1e293b">{{ val }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="form-card" style="background:linear-gradient(135deg,#1e1b4b,#4f46e5);color:#fff">
+      <div class="fw-bold mb-1">Arjun College of Technology</div>
+      <div style="font-size:.82rem;opacity:.8">Affiliated to Anna University, Chennai</div>
+      <div class="mt-2" style="font-size:.8rem;opacity:.7">Department of CS & Business Systems</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

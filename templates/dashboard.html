@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}<i class="fa-solid fa-gauge-high me-2 text-indigo-600"></i>Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+  {% set stats = [
+    ("fa-user-tie",    "#ede9fe","#6d28d9", faculty_count,  "Faculty Members"),
+    ("fa-book-open",   "#dbeafe","#1d4ed8", subject_count,  "Subjects"),
+    ("fa-door-open",   "#d1fae5","#065f46", room_count,     "Rooms Available"),
+    ("fa-table-cells", "#fef3c7","#92400e", tt_count,       "Timetable Entries"),
+  ] %}
+  {% for icon, bg, col, val, label in stats %}
+  <div class="col-md-3 col-sm-6">
+    <div class="stat-card d-flex align-items-center gap-3">
+      <div class="icon-box" style="background:{{ bg }}; color:{{ col }}">
+        <i class="fa-solid {{ icon }}"></i>
+      </div>
+      <div>
+        <div class="value">{{ val }}</div>
+        <div class="label">{{ label }}</div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-4 mb-4">
+  <div class="col-12">
+    <div class="form-card">
+      <h6 class="fw-bold text-slate-700 mb-3">
+        <i class="fa-solid fa-bolt me-2 text-warning"></i>Quick Actions
+      </h6>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="{{ url_for('generate') }}" class="btn btn-primary px-4 py-2">
+          <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Generate Timetable
+        </a>
+        <a href="{{ url_for('view_timetable') }}" class="btn btn-outline-primary px-4 py-2">
+          <i class="fa-solid fa-table-cells me-2"></i>View Timetable
+        </a>
+        <a href="{{ url_for('faculty_page') }}" class="btn btn-outline-secondary px-4 py-2">
+          <i class="fa-solid fa-user-tie me-2"></i>Manage Faculty
+        </a>
+        <a href="{{ url_for('courses') }}" class="btn btn-outline-secondary px-4 py-2">
+          <i class="fa-solid fa-book-open me-2"></i>View Subjects
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Info Cards -->
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="form-card h-100">
+      <h6 class="fw-bold text-slate-700 mb-3">
+        <i class="fa-solid fa-circle-info me-2" style="color:#4f46e5"></i>About This System
+      </h6>
+      <p class="text-muted" style="font-size:.87rem;line-height:1.7">
+        The <strong>AI-Based Automatic Timetable Scheduling System</strong> uses a
+        <strong>Genetic Algorithm</strong> to generate conflict-free academic timetables automatically.
+        It handles faculty availability, room capacity, subject allocation and avoids scheduling conflicts.
+      </p>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <span class="badge" style="background:#ede9fe;color:#6d28d9;font-size:.75rem;padding:5px 10px">Genetic Algorithm</span>
+        <span class="badge" style="background:#dbeafe;color:#1d4ed8;font-size:.75rem;padding:5px 10px">Flask + Python</span>
+        <span class="badge" style="background:#d1fae5;color:#065f46;font-size:.75rem;padding:5px 10px">SQLite DB</span>
+        <span class="badge" style="background:#fef3c7;color:#92400e;font-size:.75rem;padding:5px 10px">Conflict Detection</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="form-card h-100">
+      <h6 class="fw-bold text-slate-700 mb-3">
+        <i class="fa-solid fa-building-columns me-2" style="color:#06b6d4"></i>Institution Details
+      </h6>
+      <table class="table table-sm" style="font-size:.85rem">
+        <tr><td class="text-muted">College</td><td class="fw-600">Arjun College of Technology</td></tr>
+        <tr><td class="text-muted">Location</td><td class="fw-600">Coimbatore – 642 120</td></tr>
+        <tr><td class="text-muted">University</td><td class="fw-600">Anna University, Chennai</td></tr>
+        <tr><td class="text-muted">Department</td><td class="fw-600">Computer Science & Business Systems</td></tr>
+        <tr><td class="text-muted">Academic Year</td><td class="fw-600">2024 – 2025</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

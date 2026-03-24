@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Generate Timetable{% endblock %}
+{% block page_title %}<i class="fa-solid fa-wand-magic-sparkles me-2"></i>Generate Timetable{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="form-card">
+      <h5 class="fw-bold mb-1" style="color:#1e1b4b">
+        <i class="fa-solid fa-gear me-2" style="color:#4f46e5"></i>Scheduling Configuration
+      </h5>
+      <p class="text-muted mb-4" style="font-size:.85rem">
+        Configure the parameters below and click <strong>Generate</strong> to run the AI scheduling engine.
+      </p>
+
+      <form method="POST">
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label">Department</label>
+            <select name="department" class="form-select">
+              <option value="CSE">Computer Science & Business Systems</option>
+              <option value="ECE">Electronics & Communication</option>
+              <option value="MECH">Mechanical Engineering</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Batch</label>
+            <select name="batch" class="form-select">
+              <option value="2022-2026">2022 – 2026</option>
+              <option value="2023-2027">2023 – 2027</option>
+              <option value="2021-2025">2021 – 2025</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Section</label>
+            <select name="section" class="form-select">
+              <option>A</option><option>B</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Algorithm</label>
+            <select name="algorithm" class="form-select">
+              <option>Genetic Algorithm (GA)</option>
+              <option>Constraint Satisfaction (CSP)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Constraints -->
+        <div class="p-3 mb-4 rounded-3" style="background:#f8fafc;border:1px solid #e2e8f0">
+          <div class="fw-bold mb-2" style="font-size:.85rem;color:#374151">
+            <i class="fa-solid fa-sliders me-1"></i>Hard Constraints
+          </div>
+          <div class="row g-2">
+            {% for c in ["No room double-booking","No faculty clash","No batch overlap",
+                         "Max 4 hrs/faculty/day","Lunch break at Period 4"] %}
+            <div class="col-md-6">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" checked disabled/>
+                <label class="form-check-label" style="font-size:.83rem">{{ c }}</label>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 py-3 fw-bold" style="font-size:1rem">
+          <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Generate Conflict-Free Timetable
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-5">
+    <div class="form-card mb-4">
+      <h6 class="fw-bold mb-3" style="color:#1e1b4b">
+        <i class="fa-solid fa-dna me-2" style="color:#6d28d9"></i>How the GA Works
+      </h6>
+      <ol style="font-size:.83rem;color:#475569;line-height:2">
+        <li>Initialize random population of timetables</li>
+        <li>Evaluate fitness (count constraint violations)</li>
+        <li>Tournament selection of best candidates</li>
+        <li>Crossover to combine good schedules</li>
+        <li>Mutation to introduce diversity</li>
+        <li>Constraint repair mechanism</li>
+        <li>Repeat until conflict-free solution found</li>
+      </ol>
+    </div>
+    <div class="form-card" style="background:#fefce8;border-color:#fde047">
+      <h6 class="fw-bold mb-2" style="color:#854d0e">
+        <i class="fa-solid fa-triangle-exclamation me-1"></i>Before Generating
+      </h6>
+      <ul style="font-size:.82rem;color:#713f12;line-height:1.9;padding-left:18px">
+        <li>Ensure faculty records are complete</li>
+        <li>Verify all subjects have assigned faculty</li>
+        <li>Check room capacities are sufficient</li>
+        <li>Previous timetable will be replaced</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

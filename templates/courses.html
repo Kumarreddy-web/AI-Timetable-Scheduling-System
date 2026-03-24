@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Subjects{% endblock %}
+{% block page_title %}<i class="fa-solid fa-book-open me-2"></i>Subjects{% endblock %}
+{% block content %}
+<div class="form-card p-0 overflow-hidden">
+  <div class="p-3 border-bottom d-flex justify-content-between align-items-center"
+       style="background:#f8fafc">
+    <span class="fw-bold" style="font-size:.9rem;color:#1e293b">
+      All Subjects &nbsp;<span class="badge" style="background:#ede9fe;color:#6d28d9">{{ subjects|length }}</span>
+    </span>
+  </div>
+  <table class="table data-table mb-0">
+    <thead><tr>
+      <th>#</th><th>Code</th><th>Subject Name</th><th>Department</th><th>Hrs/Week</th>
+    </tr></thead>
+    <tbody>
+      {% for s in subjects %}
+      <tr>
+        <td class="text-muted">{{ loop.index }}</td>
+        <td><span class="badge" style="background:#dbeafe;color:#1d4ed8;font-size:.78rem">{{ s.code }}</span></td>
+        <td class="fw-500">{{ s.name }}</td>
+        <td><span class="badge-dept">{{ s.department }}</span></td>
+        <td><span class="badge bg-success bg-opacity-10 text-success">{{ s.hours_per_week }} hrs</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

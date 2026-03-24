@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Faculty{% endblock %}
+{% block page_title %}<i class="fa-solid fa-user-tie me-2"></i>Faculty Management{% endblock %}
+{% block content %}
+<div class="form-card p-0 overflow-hidden">
+  <div class="p-3 border-bottom" style="background:#f8fafc">
+    <span class="fw-bold" style="font-size:.9rem;color:#1e293b">
+      Faculty Members &nbsp;<span class="badge" style="background:#ede9fe;color:#6d28d9">{{ faculty|length }}</span>
+    </span>
+  </div>
+  <table class="table data-table mb-0">
+    <thead><tr><th>#</th><th>Name</th><th>Department</th><th>Subjects</th><th>Max Hrs/Week</th></tr></thead>
+    <tbody>
+      {% for f in faculty %}
+      <tr>
+        <td class="text-muted">{{ loop.index }}</td>
+        <td class="fw-500"><i class="fa-solid fa-user-circle me-2" style="color:#4f46e5"></i>{{ f.name }}</td>
+        <td><span class="badge-dept">{{ f.department }}</span></td>
+        <td>
+          {% for sub in f.subjects.split(',') %}
+          <span class="badge me-1" style="background:#f0fdf4;color:#166534;font-size:.72rem">{{ sub.strip() }}</span>
+          {% endfor %}
+        </td>
+        <td><span class="badge bg-primary bg-opacity-10 text-primary">{{ f.max_hours }} hrs</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
